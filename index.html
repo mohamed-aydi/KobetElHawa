@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KobetElHawa — Réhabilitation &amp; Génie Civil | Équipe ENIS · CED ENIT 8.0</title>
+  <meta name="description" content="Étude technique, diagnostic des pathologies et réhabilitation par Chemisage BA et Micropieux de Koubet El Haoua (La Marsa) — Projet Équipe ENIS pour CED ENIT 8.0.">
+  <meta property="og:title" content="KobetElHawa — Sauver Koubet El Haoua | Équipe ENIS">
+  <meta property="og:description" content="Plateforme technique interactive : Diagnostic, Simulateur des 8 variantes, Visionneuse 3D et Mode Présentation Jury (10 min).">
+  <meta property="og:type" content="website">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ======================== HEADER & NAVIGATION ======================== -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#accueil" class="brand" aria-label="Accueil KobetElHawa">
+        <img src="ENIS.png" alt="Logo École Nationale d'Ingénieurs de Sfax (ENIS)" class="brand-logo">
+        <div class="brand-text">
+          <span class="brand-title">KobetElHawa</span>
+          <span class="brand-sub">Équipe ENIS · CED ENIT 8.0</span>
+        </div>
+      </a>
+
+      <nav aria-label="Navigation principale">
+        <ul id="nav-links" class="nav-links">
+          <li><a href="#phase-1" class="nav-link">01. État des lieux</a></li>
+          <li><a href="#phase-2" class="nav-link">02. Diagnostic</a></li>
+          <li><a href="#phase-3" class="nav-link">03. Solutions</a></li>
+          <li><a href="#phase-4" class="nav-link">04. Conception &amp; 3D</a></li>
+          <li><a href="#phase-5" class="nav-link">05. Équipe &amp; Jury</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-yellow btn-sm open-jury-mode">Mode Jury (10 min)</button>
+        <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-expanded="false" aria-controls="nav-links" aria-label="Ouvrir le menu">&#9776;</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ======================== HERO SECTION ======================== -->
+    <section id="accueil" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="eyebrow-chip">CIVIL ENGINEERING DAY · ENIT 8.0</span>
+            <span class="eyebrow-chip highlight">SOLUTION : CHEMISAGE BA + MICROPIEUX</span>
+          </div>
+          <h1>Sauver <span>Koubet El Haoua</span> sans la démolir.</h1>
+          <p class="hero-lead">
+            Dossier technique interactif de l'équipe de l'<strong>École Nationale d'Ingénieurs de Sfax (ENIS)</strong> :
+            diagnostic structurel en milieu marin, analyse multicritère des 8 variantes de fondations et conception de la
+            réhabilitation durable sur les 76 pilotis de La Marsa.
+          </p>
+          <div class="hero-ctas">
+            <a href="#phase-4" class="btn btn-yellow">Explorer la Maquette 3D</a>
+            <a href="#phase-3" class="btn btn-outline-light">Simulateur des 8 Variantes</a>
+            <button type="button" class="btn btn-outline-light open-jury-mode">Lancer le Chrono Jury</button>
+          </div>
+        </div>
+
+        <aside class="hero-panel" aria-label="Données clés de l'ouvrage">
+          <p class="hero-panel-title">Fiche Synthétique · La Marsa, Tunisie</p>
+          <div class="kpi-grid">
+            <div class="kpi-card">
+              <span class="kpi-val">76</span>
+              <span class="kpi-lbl">Pilotis cylindriques BA</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val">1 305 m²</span>
+              <span class="kpi-lbl">Surface utile totale</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val">21,57 m</span>
+              <span class="kpi-lbl">Passerelle d'accès</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-val">1890</span>
+              <span class="kpi-lbl">Édification (Néo-mauresque)</span>
+            </div>
+          </div>
+
+          <div class="rubric-bar">
+            <div class="rubric-bar-label">
+              <span>Barème d'évaluation Jury ENIT</span>
+              <strong>100 points</strong>
+            </div>
+            <div class="rubric-segments" title="Phase 1: 10% | Phase 2: 15% | Phase 3: 20% | Phase 4: 35% | Phase 5: 20%">
+              <span class="seg-1"></span>
+              <span class="seg-2"></span>
+              <span class="seg-3"></span>
+              <span class="seg-4"></span>
+              <span class="seg-5"></span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================== PHASE 1 : ÉTAT DES LIEUX (15%) ======================== -->
+    <section id="phase-1" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-badge">PHASE 01 · 10 POINTS</span>
+            <h2>Présentation &amp; État des Lieux</h2>
+            <p>Stratification historique de l'ouvrage depuis 1890, géométrie structurelle et exposition sévère au milieu marin (vents Nord-Ouest/Nord, houle, embruns).</p>
+          </div>
+        </div>
+
+        <div id="timeline-tabs" class="timeline-tabs" role="tablist" aria-label="Chronologie historique"></div>
+        <div id="timeline-detail" class="timeline-detail" role="tabpanel"></div>
+
+        <div class="photo-row"><figure><a href="f1.jpg" target="_blank" rel="noopener"><img src="f1.jpg" alt="Vue d’ensemble avec la passerelle" loading="lazy"></a><figcaption>Vue d’ensemble avec la passerelle</figcaption></figure><figure><a href="f2.jpg" target="_blank" rel="noopener"><img src="f2.jpg" alt="Vue latérale, coupole et étage supérieur" loading="lazy"></a><figcaption>Vue latérale, coupole et étage supérieur</figcaption></figure><figure><a href="f3.jpg" target="_blank" rel="noopener"><img src="f3.jpg" alt="Vue de face, sur pilotis" loading="lazy"></a><figcaption>Vue de face, sur pilotis</figcaption></figure></div>
+        <p class="photo-credit">Photos : cahier des charges CED ENIT 8.0, Club Génie Civil ENIT.</p>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Élément d'ouvrage</th>
+                <th>Type de construction &amp; état général</th>
+                <th>Dimensions &amp; caractéristiques</th>
+              </tr>
+            </thead>
+            <tbody id="specs-table-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== PHASE 2 : DIAGNOSTIC (20%) ======================== -->
+    <section id="phase-2" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-badge">PHASE 02 · 15 POINTS</span>
+            <h2>Diagnostic &amp; Cartographie Interactive des Pathologies</h2>
+            <p>Cliquez sur une zone de la coupe schématique ou utilisez les filtres pour analyser les constats, mécanismes de dégradation et niveaux de risque.</p>
+          </div>
+        </div>
+
+        <div class="diag-layout">
+          <!-- Interactive SVG Structural Cross-Section -->
+          <div class="svg-map-card">
+            <h3>Coupe Interactive des Zones Endommagées</h3>
+            <p>Sélectionnez une zone structurelle pour filtrer ses pathologies :</p>
+            <svg viewBox="0 0 420 290" width="100%" role="img" aria-label="Cartographie interactive des pathologies de Kobbet El Hawa">
+              <!-- Sea & Sand -->
+              <rect x="0" y="210" width="420" height="40" fill="#1D63B8" opacity="0.35"/>
+              <rect x="0" y="250" width="420" height="40" fill="#92754B" opacity="0.35"/>
+              <line x1="0" y1="210" x2="420" y2="210" stroke="#60A5FA" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="12" y="226" fill="#93C5FD" font-size="10" font-family="monospace">NIVEAU MER (MARNAGE)</text>
+              <text x="12" y="274" fill="#E2C799" font-size="10" font-family="monospace">SABLE MARIN &amp; SEMELLES</text>
+
+              <!-- Zone: Fondations & 76 Pilotis -->
+              <g class="svg-zone" data-zone="fondations" tabindex="0" role="button" aria-label="Filtrer Fondations et 76 Pilotis">
+                <rect x="135" y="175" width="245" height="82" fill="rgba(217,45,32,0.18)" stroke="#EF4444" stroke-width="1.5" rx="6"/>
+                <line x1="155" y1="175" x2="155" y2="255" stroke="#EF4444" stroke-width="6"/>
+                <line x1="195" y1="175" x2="195" y2="255" stroke="#EF4444" stroke-width="6"/>
+                <line x1="235" y1="175" x2="235" y2="255" stroke="#EF4444" stroke-width="6"/>
+                <line x1="275" y1="175" x2="275" y2="255" stroke="#EF4444" stroke-width="6"/>
+                <line x1="315" y1="175" x2="315" y2="255" stroke="#EF4444" stroke-width="6"/>
+                <line x1="355" y1="175" x2="355" y2="255" stroke="#EF4444" stroke-width="6"/>
+                <text x="257" y="202" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">76 PILOTIS &amp; FONDATIONS (CRITIQUE)</text>
+              </g>
+
+              <!-- Zone: Passerelle -->
+              <g class="svg-zone" data-zone="passerelle" tabindex="0" role="button" aria-label="Filtrer Passerelle">
+                <rect x="14" y="138" width="112" height="36" fill="#EA580C" fill-opacity="0.32" stroke="#FB923C" stroke-width="1.5" rx="4"/>
+                <text x="70" y="160" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">PASSERELLE</text>
+              </g>
+
+              <!-- Zone: RDC -->
+              <g class="svg-zone" data-zone="rdc" tabindex="0" role="button" aria-label="Filtrer Niveau 0 RDC">
+                <rect x="135" y="132" width="245" height="42" fill="#DC2626" fill-opacity="0.28" stroke="#F87171" stroke-width="1.5" rx="4"/>
+                <text x="257" y="157" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">NIVEAU 0 (DALLE &amp; RENFORT ACIER)</text>
+              </g>
+
+              <!-- Zone: El Kobba -->
+              <g class="svg-zone" data-zone="kobba" tabindex="0" role="button" aria-label="Filtrer El Kobba">
+                <path d="M125 132 Q152 72 180 132 Z" fill="#15803D" fill-opacity="0.38" stroke="#4ADE80" stroke-width="1.5"/>
+                <text x="152" y="122" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">EL KOBBA</text>
+              </g>
+
+              <!-- Zone: Niveau 1 -->
+              <g class="svg-zone" data-zone="r1" tabindex="0" role="button" aria-label="Filtrer Niveau 1">
+                <rect x="186" y="92" width="180" height="38" fill="#EA580C" fill-opacity="0.32" stroke="#FB923C" stroke-width="1.5" rx="4"/>
+                <text x="276" y="115" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">NIVEAU 1 (RAJOUTÉ · 2,18 m)</text>
+              </g>
+
+              <!-- Zone: Niveau 2 & Terrasses -->
+              <g class="svg-zone" data-zone="r2" tabindex="0" role="button" aria-label="Filtrer Niveau 2 et Terrasses">
+                <rect x="200" y="46" width="152" height="44" fill="#CA8A04" fill-opacity="0.32" stroke="#FACC15" stroke-width="1.5" rx="4"/>
+                <text x="276" y="72" text-anchor="middle" fill="#FFFFFF" font-size="10" font-weight="700">NIVEAU 2 &amp; TERRASSES</text>
+              </g>
+            </svg>
+          </div>
+
+          <!-- Filters & Cards -->
+          <div>
+            <div class="filter-bar">
+              <select id="filter-zone" aria-label="Filtrer par zone">
+                <option value="all">Toutes les zones</option>
+                <option value="fondations">Fondations &amp; 76 Pilotis</option>
+                <option value="rdc">Niveau 0 (RDC &amp; Renfort)</option>
+                <option value="passerelle">Passerelle (21,57 m)</option>
+                <option value="r1">Niveau 1 (Plancher rajouté)</option>
+                <option value="r2">Niveau 2 &amp; Terrasses</option>
+                <option value="kobba">El Kobba (Coupole)</option>
+              </select>
+
+              <select id="filter-risk" aria-label="Filtrer par niveau de risque">
+                <option value="all">Tous les risques</option>
+                <option value="critique">Critique</option>
+                <option value="eleve">Élevé</option>
+                <option value="moyen">Moyen</option>
+                <option value="faible">Faible</option>
+              </select>
+
+              <input type="search" id="pathology-search" placeholder="Rechercher (chlorures, acier, fissures...)" aria-label="Rechercher une pathologie">
+              <button type="button" id="reset-pathologies" class="btn btn-outline btn-sm">Réinitialiser</button>
+            </div>
+
+            <div id="pathology-count" class="pathology-count"></div>
+            <div id="pathology-grid" class="pathology-grid"></div>
+          </div>
+        </div>
+
+        <!-- Investigation Program Checklist -->
+        <div class="inv-box">
+          <div class="inv-header">
+            <div>
+              <h3 style="margin:0;color:var(--blue-900);">Programme d'Investigations Préalable Recommandé</h3>
+              <p style="margin:0.2rem 0 0;font-size:0.86rem;color:var(--slate-500);">Aucune solution ne peut être dimensionnée définitivement sans ces essais in situ et en laboratoire.</p>
+            </div>
+            <span id="inv-progress-text" class="mono-badge">0/6 investigations validées (0%)</span>
+          </div>
+          <div class="inv-progress-bar">
+            <div id="inv-progress-fill" class="inv-progress-fill"></div>
+          </div>
+          <div id="investigation-list" class="inv-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================== PHASE 3 : SIMULATEUR DES 8 VARIANTES (20%) ======================== -->
+    <section id="phase-3" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-badge">PHASE 03 · 20 POINTS</span>
+            <h2>Étude &amp; Simulateur Comparatif des 8 Variantes</h2>
+            <p>Ajustez la pondération des 5 critères d'ingénierie pour tester en direct la robustesse du choix de l'équipe ENIS face aux variantes A à H.</p>
+          </div>
+        </div>
+
+        <div class="hybrid-banner">
+          <div>
+            <span class="mono-badge badge-yellow">SOLUTION RETENUE PAR L'ÉQUIPE ENIS</span>
+            <h3>Approche Hybride : Chemisage BA Marin + Micropieux (Var. C)</h3>
+            <p>
+              Plutôt que de démolir l'ouvrage ou de se limiter à une réparation superficielle risquée, notre conception associe
+              <strong>la reprise en sous-œuvre profonde par micropieux</strong> (transfert des charges $N_{Ed}, M_{Ed}, V_{Ed}$ vers les couches compétentes)
+              et <strong>le chemisage en béton armé haute durabilité (XS3)</strong> des pilotis conservables.
+            </p>
+          </div>
+          <div class="hybrid-pillars">
+            <div class="pillar-item"><strong>1. Micropieux forés-injectés :</strong> Suppriment le risque de tassement différentiel et d'affouillement superficiel.</div>
+            <div class="pillar-item"><strong>2. Chemisage BA + Anodes :</strong> Restaure la section résistante en zone de marnage et bloque l'attaque aux chlorures.</div>
+            <div class="pillar-item"><strong>3. Zéro démolition :</strong> Respecte la silhouette historique sur pilotis et les principes ICOMOS.</div>
+          </div>
+        </div>
+
+        <p class="muted-note">Les scores de départ sont des hypothèses de travail de l’équipe, à justifier par le calcul et à ajuster avant la présentation.</p>
+
+        <div class="sim-grid">
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+              <h3 style="margin:0;color:var(--blue-900);font-size:1.05rem;">Pondération des Critères</h3>
+              <button type="button" id="reset-weights" class="btn btn-outline btn-sm">Réinitialiser</button>
+            </div>
+
+            <div class="slider-group">
+              <div class="slider-label"><span>Sécurité &amp; Capacité portante</span><span id="val-securite">30%</span></div>
+              <input type="range" id="w-securite" min="0" max="50" value="30">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Durabilité en milieu marin (XS3)</span><span id="val-durabilite">25%</span></div>
+              <input type="range" id="w-durabilite" min="0" max="50" value="25">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Faisabilité chantier &amp; accès</span><span id="val-faisabilite">15%</span></div>
+              <input type="range" id="w-faisabilite" min="0" max="50" value="15">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Maîtrise du coût global</span><span id="val-cout">15%</span></div>
+              <input type="range" id="w-cout" min="0" max="50" value="15">
+            </div>
+            <div class="slider-group">
+              <div class="slider-label"><span>Préservation patrimoniale</span><span id="val-patrimoine">15%</span></div>
+              <input type="range" id="w-patrimoine" min="0" max="50" value="15">
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 style="margin:0 0 0.75rem;color:var(--blue-900);font-size:1.05rem;">Classement Dynamique (/100)</h3>
+            <div class="chart-wrap">
+              <canvas id="variants-chart" aria-label="Graphique comparatif des variantes de fondations"></canvas>
+            </div>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Rang</th>
+                <th>Variante (cliquez une ligne pour les détails)</th>
+                <th>Sécurité</th>
+                <th>Durabilité</th>
+                <th>Faisabilité</th>
+                <th>Coût</th>
+                <th>Patrimoine</th>
+                <th>Score Global</th>
+              </tr>
+            </thead>
+            <tbody id="variants-table-body"></tbody>
+          </table>
+        </div>
+
+        <div id="variant-detail-box" class="variant-detail-box" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- ======================== PHASE 4 : CONCEPTION, PLANS & 3D (35%) ======================== -->
+    <section id="phase-4" class="section section-alt">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-badge">PHASE 04 · 35 POINTS</span>
+            <h2>Conception, Maquette 3D Interactive &amp; Plans Techniques</h2>
+            <p>Faites pivoter la maquette 3D à la souris ou au doigt, basculez entre l'état actuel et la réhabilitation ENIS, puis consultez les plans cotés et le phasage.</p>
+          </div>
+        </div>
+
+        <!-- 3D Digital Twin Viewer -->
+        <div class="viewer-card">
+          <div class="viewer-toolbar">
+            <div class="mode-switch" role="group" aria-label="Mode d'affichage 3D">
+              <button type="button" id="mode-actuel" class="mode-btn">État Actuel (Pathologies)</button>
+              <button type="button" id="mode-solution" class="mode-btn active">Solution ENIS (Chemisage + Micropieux)</button>
+            </div>
+
+            <div class="viewer-controls">
+              <button type="button" id="v3d-zoom-in" class="v-btn" title="Zoomer">Zoom +</button>
+              <button type="button" id="v3d-zoom-out" class="v-btn" title="Dézoomer">Zoom &minus;</button>
+              <button type="button" id="v3d-autorotate" class="v-btn active" aria-pressed="true">Rotation Auto</button>
+              <button type="button" id="v3d-reset" class="v-btn">Réinitialiser Vue</button>
+            </div>
+          </div>
+
+          <div class="viewer-stage">
+            <canvas id="kobbet-3d-canvas" aria-label="Maquette 3D interactive de Kobbet El Hawa"></canvas>
+          </div>
+
+          <div class="viewer-footer">
+            <span id="v3d-caption">Mode Solution ENIS : Chemisage BA marin des 76 pilotis + Micropieux forés profonds + Longrines de transfert + Passerelle vitrée &amp; dépose des locaux parasites.</span>
+            <div class="layer-toggles">
+              <label><input type="checkbox" class="layer-toggle" data-layer="sea" checked> Mer</label>
+              <label><input type="checkbox" class="layer-toggle" data-layer="pilotis" checked> Pilotis</label>
+              <label><input type="checkbox" class="layer-toggle" data-layer="rehab" checked> Micropieux &amp; Longrines</label>
+              <label><input type="checkbox" class="layer-toggle" data-layer="superstructure" checked> Superstructure</label>
+              <label><input type="checkbox" class="layer-toggle" data-layer="labels" checked> Annotations</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Technical Plans & Cross-Section Tabs -->
+        <div class="card plans-card">
+          <div class="plan-tabs" role="tablist" aria-label="Plans et coupes techniques">
+            <button type="button" class="plan-tab active" data-plan="coupe" role="tab" aria-selected="true">Coupe Technique : Chemisage + Micropieux</button>
+            <button type="button" class="plan-tab" data-plan="rdc" role="tab" aria-selected="false">Plan RDC (50,31 m)</button>
+            <button type="button" class="plan-tab" data-plan="r1" role="tab" aria-selected="false">Plan 1er Étage</button>
+            <button type="button" class="plan-tab" data-plan="r2" role="tab" aria-selected="false">Plan 2ème Étage &amp; Terrasses</button>
+          </div>
+
+          <!-- Panel 1: Foundation Cross-Section -->
+          <div id="plan-coupe" class="plan-panel active" role="tabpanel">
+            <div class="blueprint-svg-wrap">
+              <svg viewBox="0 0 520 280" width="100%" role="img" aria-label="Coupe technique du chemisage BA et des micropieux">
+                <rect x="0" y="130" width="520" height="58" fill="#1D63B8" opacity="0.28"/>
+                <rect x="0" y="188" width="520" height="44" fill="#A88B5E" opacity="0.28"/>
+                <rect x="0" y="232" width="520" height="48" fill="#64748B" opacity="0.35"/>
+                <line x1="0" y1="130" x2="520" y2="130" stroke="#60A5FA" stroke-dasharray="6 4"/>
+
+                <!-- Dalle + Longrine de transfert -->
+                <rect x="70" y="26" width="380" height="24" fill="#E2E8F0" stroke="#94A3B8"/>
+                <rect x="120" y="50" width="280" height="24" fill="#F4B400" stroke="#FFFFFF" stroke-width="1.5"/>
+                <text x="260" y="42" text-anchor="middle" fill="#0B2545" font-size="10" font-weight="800">DALLE BASSE RÉHABILITÉE (EN 1504)</text>
+                <text x="260" y="66" text-anchor="middle" fill="#0B2545" font-size="10" font-weight="800">LONGRINE / CHEVÊTRE DE TRANSFERT (C40/50 XS3)</text>
+
+                <!-- Existing pile + Chemisage BA -->
+                <rect x="234" y="74" width="52" height="122" fill="#3B82F6" fill-opacity="0.55" stroke="#93C5FD" stroke-width="2"/>
+                <rect x="247" y="74" width="26" height="122" fill="#94A3B8" stroke="#FFFFFF" stroke-dasharray="3 2"/>
+                <rect x="218" y="192" width="84" height="16" fill="#CBD5E1"/>
+
+                <!-- Micropieux (left & right) -->
+                <line x1="168" y1="74" x2="152" y2="270" stroke="#F4B400" stroke-width="9"/>
+                <line x1="352" y1="74" x2="368" y2="270" stroke="#F4B400" stroke-width="9"/>
+
+                <!-- Labels -->
+                <text x="14" y="124" fill="#93C5FD" font-size="9.5" font-family="monospace">MARNAGE</text>
+                <text x="14" y="212" fill="#FDE68A" font-size="9.5" font-family="monospace">SABLE MARIN</text>
+                <text x="14" y="258" fill="#CBD5E1" font-size="9.5" font-family="monospace">SOL COMPÉTENT</text>
+                <text x="260" y="150" text-anchor="middle" fill="#FFFFFF" font-size="9.5" font-weight="700">CHEMISAGE BA</text>
+                <text x="108" y="170" fill="#FDE047" font-size="9.5" font-weight="700">MICROPIEU</text>
+                <text x="380" y="170" fill="#FDE047" font-size="9.5" font-weight="700">MICROPIEU</text>
+              </svg>
+            </div>
+            <div class="plan-notes">
+              <h4>Dispositions Constructives (Eurocodes 2 &amp; 7)</h4>
+              <ul>
+                <li><strong>Micropieux Type III/IV :</strong> Forage incliné ou vertical ancré dans l'horizon compétent profond, armatures protégées par gaine anticorrosion + injection coulis haute résistance aux sulfates (HRS).</li>
+                <li><strong>Chemisage BA des pilotis :</strong> Hydrodémolition du béton contaminé, connecteurs scellés, bétonnage anti-délavage C40/50 classe XS3 avec enrobage minimal ≥ 55 mm.</li>
+                <li><strong>Protection complémentaire :</strong> Anodes sacrificielles en zone de marnage et matelas anti-affouillement en pied de semelle selon bathymétrie.</li>
+                <li><strong>Vérifications ELU/ELS :</strong> Descente de charges complète ($N_{Ed}, M_{Ed}, V_{Ed}$), interaction N–M et contrôle des tassements différentiels.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 2: Plan RDC -->
+          <div id="plan-rdc" class="plan-panel" role="tabpanel">
+            <figure class="plan-fig"><a href="plan-rdc.jpg" target="_blank" rel="noopener"><img src="plan-rdc.jpg" alt="Plan de structure du rez-de-chaussée avec cotes" loading="lazy"></a><figcaption>Plan de structure du rez-de-chaussée, cotes en mètres. Source : cahier des charges CED ENIT 8.0.</figcaption></figure>
+            <div class="plan-notes">
+              <h4>Réorganisation du Niveau 0 (RDC)</h4>
+              <ul>
+                <li><strong>Passerelle (21,57 × 3,12 m) :</strong> Remplacement des allèges opaques par un vitrage marin panoramique redonnant la perception de traversée sur la mer.</li>
+                <li><strong>Espace principal (215 m², h 2,58 m) :</strong> Reprise de la dalle basse, dépose de l'habillage masquant les poteaux et mise aux normes électriques/CVC.</li>
+                <li><strong>Cuisine &amp; local technique (70 m², h 3,45 m) :</strong> Création d'un local technique ventilé pour le surpresseur et la chaudière, et traitement écologique des eaux usées.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 3: Plan 1er Etage -->
+          <div id="plan-r1" class="plan-panel" role="tabpanel">
+            <div class="blueprint-svg-wrap">
+              <svg viewBox="0 0 520 260" width="100%" role="img" aria-label="Plan du 1er étage">
+                <rect x="110" y="40" width="300" height="180" fill="#FFFFFF" fill-opacity="0.08" stroke="#93C5FD" stroke-width="2"/>
+                <rect x="130" y="60" width="200" height="140" fill="#EA580C" fill-opacity="0.22" stroke="#FB923C" stroke-width="1.5"/>
+                <text x="230" y="125" text-anchor="middle" fill="#FFFFFF" font-size="11" font-weight="700">PLANCHER RAJOUTÉ (165 m²)</text>
+                <text x="230" y="144" text-anchor="middle" fill="#FDE68A" font-size="10" font-family="monospace">Hsp = 2,18 m (allègement / traitement)</text>
+                <rect x="342" y="60" width="54" height="140" fill="#3B82F6" fill-opacity="0.25" stroke="#93C5FD"/>
+                <text x="369" y="134" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="700">ACCÈS</text>
+              </svg>
+            </div>
+            <div class="plan-notes">
+              <h4>Traitement du Niveau 1 (165 m²)</h4>
+              <ul>
+                <li><strong>Diagnostic :</strong> Plancher ajouté tardivement (Hsp 2,18 m non réglementaire pour restauration) présentant fissures et aciers apparents.</li>
+                <li><strong>Intervention :</strong> Traitement structurel ciblé, rationalisation des surcharges d'exploitation et reconversion en espace culturel/exposition légère (ou allègement partiel pour double hauteur).</li>
+                <li><strong>Flux :</strong> Séparation claire entre circulation visiteurs et circulation technique.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Panel 4: Plan 2eme Etage -->
+          <div id="plan-r2" class="plan-panel" role="tabpanel">
+            <div class="blueprint-svg-wrap">
+              <svg viewBox="0 0 520 260" width="100%" role="img" aria-label="Plan du 2ème étage et terrasses">
+                <rect x="50" y="48" width="110" height="164" fill="#DC2626" fill-opacity="0.25" stroke="#F87171" stroke-dasharray="5 3" stroke-width="2"/>
+                <text x="105" y="124" text-anchor="middle" fill="#FCA5A5" font-size="10" font-weight="700">TERRASSE OUEST</text>
+                <text x="105" y="140" text-anchor="middle" fill="#FFFFFF" font-size="9">Dépose locaux parasites</text>
+                <rect x="170" y="48" width="180" height="164" fill="#3B82F6" fill-opacity="0.22" stroke="#93C5FD" stroke-width="2"/>
+                <text x="260" y="132" text-anchor="middle" fill="#FFFFFF" font-size="10.5" font-weight="700">ESPACE PRINCIPAL (170 m²)</text>
+                <rect x="360" y="48" width="110" height="164" fill="#15803D" fill-opacity="0.28" stroke="#4ADE80" stroke-width="2"/>
+                <text x="415" y="124" text-anchor="middle" fill="#86EFAC" font-size="10" font-weight="700">TERRASSE SUD-EST</text>
+                <text x="415" y="140" text-anchor="middle" fill="#FFFFFF" font-size="9">93 m² (valorisée)</text>
+              </svg>
+            </div>
+            <div class="plan-notes">
+              <h4>Assainissement du Niveau 2 &amp; Valorisation</h4>
+              <ul>
+                <li><strong>Terrasse Ouest :</strong> Démolition des constructions anarchiques (anciens vestiaires, WC, cage escalier) pour alléger la structure et restaurer la symétrie axiale, puis pose d'une étanchéité complète.</li>
+                <li><strong>Espace principal (170 m²) :</strong> Réfection de la charpente bois et remplacement de la paroi vitrée dégradée par des menuiseries marines performantes.</li>
+                <li><strong>Terrasse Sud-Est (93 m²) :</strong> Mise en valeur de l'orientation la plus favorable avec garde-corps marins sécurisés.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 6-Phase Work Schedule -->
+        <h3 style="margin:0 0 1rem;color:var(--blue-900);">Phasage d'Exécution &amp; Contrôle Qualité (30 Semaines)</h3>
+        <div id="work-phases-grid" class="work-phases-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================== PHASE 5 : ÉQUIPE ENIS & JURY (10%) ======================== -->
+    <section id="phase-5" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="mono-badge">PHASE 05 · 20 POINTS</span>
+            <h2>Espace Équipe ENIS &amp; Préparation Jury</h2>
+            <p>Espace laissé volontairement vierge pour permettre à chaque membre de l'équipe ENIS de renseigner ses informations, plus un carnet de questions techniques du jury.</p>
+          </div>
+          <button type="button" class="btn btn-yellow open-jury-mode">Ouvrir le Mode Présentation (10 min)</button>
+        </div>
+
+        <div class="two-col-grid">
+          <!-- Team Roster (Empty by default, editable) -->
+          <div class="card">
+            <h3 style="margin:0 0 0.85rem;color:var(--blue-900);">Membres de l'Équipe ENIS</h3>
+            <div id="team-grid" class="team-grid"></div>
+
+            <form id="team-form" novalidate style="border-top:1px solid var(--slate-200);padding-top:1rem;">
+              <div class="form-group">
+                <label for="member-name">Nom &amp; Prénom *</label>
+                <input type="text" id="member-name" placeholder="Ex : Ahmed Ben Salah" required>
+              </div>
+              <div class="form-group">
+                <label for="member-role">Rôle dans le projet *</label>
+                <input type="text" id="member-role" placeholder="Ex : Calcul de structure / Géotechnique / Modélisation 3D" required>
+              </div>
+              <div class="form-group">
+                <label for="member-email">E-mail (optionnel)</label>
+                <input type="email" id="member-email" placeholder="prenom.nom@enis.tn">
+              </div>
+              <div id="team-form-error" class="form-error" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-sm">Ajouter un membre</button>
+            </form>
+
+            <div class="team-tools">
+              <button type="button" id="team-export-btn" class="btn btn-outline btn-sm">Exporter l'équipe (JSON)</button>
+              <label class="btn btn-outline btn-sm" style="margin:0;">
+                Importer (JSON)
+                <input type="file" id="team-import-input" accept="application/json" hidden>
+              </label>
+            </div>
+          </div>
+
+          <!-- Jury Questions / Technical Notes -->
+          <div class="card">
+            <h3 style="margin:0 0 0.85rem;color:var(--blue-900);">Questions Jury &amp; Notes Techniques</h3>
+            <form id="jury-note-form" novalidate>
+              <div class="form-group">
+                <label for="note-author">Nom / Membre du Jury *</label>
+                <input type="text" id="note-author" placeholder="Ex : Jury Géotechnique" required>
+              </div>
+              <div class="form-group">
+                <label for="note-topic">Thématique</label>
+                <select id="note-topic">
+                  <option value="Fondations & Micropieux">Fondations &amp; Micropieux</option>
+                  <option value="Chemisage & Durabilité">Chemisage &amp; Durabilité</option>
+                  <option value="Diagnostic & Essais">Diagnostic &amp; Essais</option>
+                  <option value="Architecture & Patrimoine">Architecture &amp; Patrimoine</option>
+                  <option value="Coût & Phasage">Coût &amp; Phasage</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="note-message">Question ou remarque *</label>
+                <textarea id="note-message" rows="3" placeholder="Saisissez une question technique ou une remarque de répétition..." required></textarea>
+              </div>
+              <div id="note-form-error" class="form-error" role="alert"></div>
+              <button type="submit" class="btn btn-primary btn-sm">Enregistrer la remarque</button>
+            </form>
+
+            <div id="jury-notes-list" style="margin-top:1.1rem;"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================== MODAL MODE PRÉSENTATION JURY ======================== -->
+  <div id="jury-modal" class="jury-modal" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Mode Présentation Jury 10 minutes">
+    <div class="jury-topbar">
+      <div style="display:flex;align-items:center;gap:0.75rem;">
+        <img src="ENIS.png" alt="Logo ENIS" style="width:36px;height:36px;border-radius:50%;background:#fff;padding:2px;">
+        <strong>Mode Présentation Jury · CED ENIT 8.0</strong>
+      </div>
+      <div class="jury-timer-box">
+        <span id="jury-timer" class="jury-timer">10:00</span>
+        <button type="button" id="timer-start" class="btn btn-yellow btn-sm">Démarrer</button>
+        <button type="button" id="timer-reset" class="btn btn-outline-light btn-sm">Reset</button>
+        <button type="button" id="jury-close" class="btn btn-outline-light btn-sm">Fermer (Esc)</button>
+      </div>
+    </div>
+
+    <div class="jury-body">
+      <div id="jury-slide-content" class="jury-slide-card"></div>
+    </div>
+
+    <div class="jury-footer">
+      <button type="button" id="jury-prev" class="btn btn-outline-light btn-sm">&larr; Précédent</button>
+      <span id="jury-slide-counter" class="mono-badge">Diapositive 1 / 5</span>
+      <button type="button" id="jury-next" class="btn btn-yellow btn-sm">Suivant &rarr;</button>
+    </div>
+  </div>
+
+  <!-- ======================== FOOTER ======================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>KobetElHawa · Équipe ENIS</h4>
+          <p style="font-size:0.86rem;margin:0;">
+            Plateforme technique académique conçue par l'équipe de génie civil de l'École Nationale d'Ingénieurs de Sfax
+            pour la compétition <strong>CED ENIT 8.0 — Sauver Kobbet Lahwa</strong>.
+          </p>
+        </div>
+        <div>
+          <h4>Références Normatives</h4>
+          <ul>
+            <li>EN 1990 / EN 1992 (Eurocode 2 — Béton)</li>
+            <li>EN 1997 (Eurocode 7 — Géotechnique)</li>
+            <li>EN 1504 (Réparation structures béton)</li>
+            <li>ICOMOS (Conservation du patrimoine)</li>
+          </ul>
+        </div>
+        <div>
+          <h4>Navigation Rapide</h4>
+          <ul>
+            <li><a href="#phase-1">01. État des lieux</a></li>
+            <li><a href="#phase-2">02. Diagnostic &amp; Pathologies</a></li>
+            <li><a href="#phase-3">03. Simulateur 8 Variantes</a></li>
+            <li><a href="#phase-4">04. Maquette 3D &amp; Plans</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>Document académique — Ne constitue ni une expertise judiciaire ni une note de calcul d'exécution.</span>
+        <span>Hébergement statique GitHub Pages · 100% Gratuit</span>
+      </div>
+    </div>
+  </footer>
+
+  <div id="toast-container" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script src="viewer3d.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
